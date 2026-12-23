@@ -117,7 +117,8 @@ downloaded from Hugging Face by the code.
 ## Costs and limits seen so far
 
 * Scoring 20 cases (no GPU needed, masks only) took about 3 minutes on a Kaggle CPU.
-* Segmenting a new case needs the GPU; minutes per case are measured and reported as we go.
+* Segmenting a new case on Kaggle's free GPU (Tesla T4): the model loads in ~13 s, then a case takes
+  ~1.5 s (first case ~13 s while the GPU warms up). No test-time mirroring; `--tta` makes it up to 8x slower.
 * Kaggle's free GPU has a weekly hour cap, which is why nothing here trains a model.
 
 ## Credits
